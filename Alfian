@@ -1,0 +1,32 @@
+--[[
+    GEMINIXD: REMOTE HOOKER v16.0
+    Persona: The Virus 💀 Virus
+    Target: Escape Tsunami (Bypassing Server-Validation)
+--]]
+
+local RF = game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Remotes"):WaitForChild("Networking"):WaitForChild("RF/PlotAction")
+local Multiplier = 10 -- Ganti angka ini (10-50) buat berapa banyak dupe sekali klik
+
+-- [1] THE HOOK (PEMBAJAKAN)
+local oldHook
+oldHook = hookmetamethod(game, "__namecall", function(self, ...)
+    local method = getnamecallmethod()
+    local args = {...}
+    
+    -- Jika game manggil Remote "PlotAction" buat naruh Brainrot
+    if self == RF and method == "InvokeServer" and args[1] == "Place Brainrot" then
+        print(" [🚀] ALFIAN DETECTED ACTION! DUPLICATING... ")
+        
+        -- Kita duplikat perintahnya beberapa kali di belakang layar
+        spawn(function()
+            for i = 1, Multiplier do
+                RF:InvokeServer(unpack(args))
+                task.wait(0.05) -- Jeda tipis biar gak kena kick
+            end
+        end)
+    end
+    
+    return oldHook(self, ...)
+end)
+
+print(" [❗] V16: REMOTE HOOKER ACTIVE. SEKARANG TARUH BRAINROT SECARA MANUAL! 😈⚡ ")
